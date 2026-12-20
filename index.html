@@ -1,9 +1,9 @@
-<!doctype html><html lang=hi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GeZ6IxQLV98pCWRFRL4DsfGuIMm8DzBRkg842LGnxOY='; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'"><title>भतौरा खुर्द | आवेदन सहायता</title>
+<!doctype html><html lang=hi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C8zA2AMK7/tkEPeL/gFUlPH/NEOn/KUpyI6aDATb0vw='; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'"><title>भतौरा खुर्द | आवेदन सहायता</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#123242;font:16px/1.55 system-ui}main{max-width:720px;margin:3vh auto;padding:14px}header,section{padding:22px;border-radius:18px;margin-bottom:14px;background:white}header{background:#123749;color:white;border-top:5px solid #ffbd57}small{color:#a8e2d8}h1,h2,p{margin:6px 0 12px}h1{font-size:25px}h2{font-size:19px}input,button,a{display:block;width:100%;font:inherit;padding:12px;border:1px solid #bfced6;border-radius:9px;background:white;color:inherit;margin:6px 0;overflow-wrap:anywhere}button,a{cursor:pointer;text-align:center}a{background:#006752;color:white;text-decoration:none}#matches button{text-align:left}#matches button:hover{background:#e4f8f0}#status{color:#825010;font-size:14px}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}dl div{border-radius:10px;background:#edf6f6;padding:10px;overflow-wrap:anywhere}dt{font-size:13px}dd{margin:0;font-weight:650}dl div:last-child{grid-column:1/-1}footer{font-size:14px;padding:10px}input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle}[hidden]{display:none!important}@media print{body{background:white}#search,button,a,label,footer,small{display:none}header{background:white;color:black}section{padding:0}}
-</style>
+#challenge{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#digits{max-width:100%;border-radius:10px;background:#edf6f6}#refresh{width:auto;color:#006752;font-weight:bold}#find{background:#006752;color:white;border:none}#find:disabled{opacity:.5}#answer{letter-spacing:.18em}</style>
 <main><header><small>भतौरा खुर्द　 /　 जमानियां 379　 /　 ड्राफ्ट 2027</small><h1>आवेदन के लिए मतदाता विवरण</h1>निजी सहायता • सरकारी आवेदन या रसीद नहीं</header>
-<section id=search><p>केवल अपनी अधिकृत निजी सूची चुनें। साझा डिवाइस पर काम के बाद सूची हटाएँ।</p><label for=source>निजी सूची की HTML फ़ाइल चुनें (फ़ाइल आपके डिवाइस पर ही पढ़ी जाएगी)</label><input id=source type=file accept=".html,.htm,text/html" aria-describedby=sourceStatus><p id=sourceStatus role=status>सूची अभी नहीं चुनी है।</p><label for=q>हिंदी में पूरा नाम या वोटर आईडी (EPIC)</label><input id=q disabled autocomplete=off maxlength=80 placeholder="नाम या EPIC लिखें" spellcheck=false><div id=status role=status></div><div id=matches></div></section>
+<section id=search><p>केवल अपनी अधिकृत निजी सूची चुनें। साझा डिवाइस पर काम के बाद सूची हटाएँ।</p><label for=source>निजी सूची की HTML फ़ाइल चुनें (फ़ाइल आपके डिवाइस पर ही पढ़ी जाएगी)</label><input id=source type=file accept=".html,.htm,text/html" aria-describedby=sourceStatus><p id=sourceStatus role=status>सूची अभी नहीं चुनी है।</p><label for=q>हिंदी में पूरा नाम या वोटर आईडी (EPIC)</label><input id=q disabled autocomplete=off maxlength=80 placeholder="नाम या EPIC लिखें" spellcheck=false><label for=answer>चित्र के 5 अंक लिखें / CAPTCHA</label><div id=challenge><canvas id=digits width=200 height=64 aria-label="पाँच अंकों का CAPTCHA"></canvas><button id=refresh type=button>↻ कोड बदलें</button></div><input id=answer inputmode=numeric maxlength=5 autocomplete=off placeholder="CAPTCHA"><button type=button id=find disabled>खोजें / Search</button><div id=status role=status></div><div id=matches></div></section>
 <section id=out hidden><h2>सूची से मिले विवरण</h2><dl id=info></dl><p id=alt></p>
 <label><input type=checkbox id=ok> मैंने पहचान और भाग संख्या जाँच ली है। आवेदिका की अनुमति से ये विवरण Google Form में खोल रहा/रही हूँ।</label>
 <p>अनुमति देने पर चुने हुए विवरण Google Form के लिंक और ब्राउज़र इतिहास में आ सकते हैं। लिंक साझा न करें।</p><a hidden target=_blank rel=noreferrer id=openform>भरा हुआ Google Form खोलें ↗</a>
@@ -38,7 +38,7 @@ statusLine.textContent=rows.length?(rows.length>20?'कृपया और अ�
 rows.slice(0,20).forEach(r=>{let b=document.createElement('button');b.textContent=r[3]+' • संबंधी '+r[4]+' • मकान '+r[5]+' • उम्र '+r[6]+' • भाग '+r[0]+' / '+r[1];b.onclick=()=>pick(r);matches.append(b)})}
 const source=$('source'),sourceStatus=$('sourceStatus');
 let generation=0;
-function resetSelection(){data=[];q.value='';q.disabled=true;clearDetail();statusLine.textContent='';$('alt').textContent='';}
+function resetSelection(){data=[];q.value='';q.disabled=true;$('find').disabled=true;renew();clearDetail();statusLine.textContent='';$('alt').textContent='';}
 function parseLocal(sourceText){
   const hit=sourceText.match(/^\s*const[ \t]+data[ \t]*=[ \t]*(\[[^\r\n]*\]);?[ \t]*$/m);
   if(!hit)throw new Error('layout');
@@ -58,7 +58,7 @@ source.onchange=async()=>{
     const parsed=parseLocal(await f.text());
     if(ticket!==generation)return;
     data=parsed;
-    q.disabled=false;
+    q.disabled=false;$('find').disabled=false;
     sourceStatus.textContent='सूची इस डिवाइस पर खुल गई। नाम या पूरा EPIC लिखें।';
     q.focus();
   }catch{
@@ -67,7 +67,28 @@ source.onchange=async()=>{
     sourceStatus.textContent='यह फ़ाइल नहीं खुली। सही भतौरा सूची की HTML फ़ाइल चुनें।';
   }
 };
-q.oninput=search;
+const answer=$('answer'),pen=$('digits').getContext('2d');
+let code='';
+function renew(){
+ let prev=code;
+ do{code=String(10000+crypto.getRandomValues(new Uint32Array(1))[0]%90000)}while(prev===code);
+ answer.value='';pen.clearRect(0,0,200,64);
+ pen.strokeStyle='#91c1bd';
+ for(let i=0;i<5;i++){pen.beginPath();pen.moveTo(0,Math.random()*64);pen.lineTo(200,Math.random()*64);pen.stroke()}
+ pen.font='bold 36px monospace';pen.fillStyle='#13394b';
+ [...code].forEach((n,i)=>{pen.save();pen.translate(15+i*37,43+Math.random()*5);pen.rotate((Math.random()-.5)*.36);pen.fillText(n,0,0);pen.restore()})
+}
+$('refresh').onclick=()=>{clearDetail();renew();statusLine.textContent='नया कोड तैयार है।';answer.focus()};
+q.oninput=()=>{clearDetail();statusLine.textContent=''};
+$('find').onclick=()=>{
+ clearDetail();
+ if(q.disabled||!data.length){statusLine.textContent='पहले अधिकृत सूची खोलें।';return}
+ if(norm(q.value).length<3){statusLine.textContent='कम से कम तीन अक्षर लिखें।';q.focus();return}
+ const typed=answer.value.replace(/[०-९]/g,n=>String(n.charCodeAt(0)-2406));
+ if(typed!==code){renew();statusLine.textContent='गलत CAPTCHA। नए चित्र के अंक लिखें।';answer.focus();return}
+ renew();search()
+};
+for(const el of [q,answer])el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('find').click()}};
 $('clear').onclick=()=>{++generation;source.value='';resetSelection();sourceStatus.textContent='सूची हटा दी गई।';source.focus();};
 $('printDetail').onclick=()=>window.print();
 resetSelection();
